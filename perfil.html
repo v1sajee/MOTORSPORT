@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi perfil | MOTORSPORT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#f5f5f5;font-family:Arial,sans-serif}
+header{padding:22px;border-bottom:1px solid #292929}
+.logo{font-size:22px;font-weight:900;letter-spacing:3px}
+.logo span{color:#e32636}
+main{max-width:950px;margin:auto;padding:30px 20px}
+.back{color:#e32636;text-decoration:none;font-size:12px;letter-spacing:2px}
+h1{font-size:36px;margin:30px 0 10px}
+.muted{color:#929292}
+.panel{background:#151515;border:1px solid #292929;padding:22px;margin-top:20px}
+.profile-top{display:flex;align-items:center;gap:18px}
+.avatar{width:75px;height:75px;border:2px solid #e32636;display:grid;place-items:center;font-size:25px;font-weight:bold}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.stat{background:#101010;padding:18px;border:1px solid #292929}
+.stat small{color:#929292}
+.stat strong{display:block;margin-top:10px;font-size:18px}
+input,textarea,select{width:100%;padding:13px;margin:8px 0 15px;background:#090909;color:white;border:1px solid #444}
+button{padding:13px 20px;background:#e32636;color:white;border:0;font-weight:bold;cursor:pointer}
+.note{font-size:12px;color:#929292;line-height:1.6}
+footer{text-align:center;padding:25px;color:#777;border-top:1px solid #292929;margin-top:50px;font-size:10px}
+@media(max-width:600px){.stats{grid-template-columns:1fr}.profile-top{align-items:flex-start}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">MOTOR<span>SPORT</span></div>
+</header>
+
+<main>
+<a class="back" href="index.html">← VOLVER AL INICIO</a>
+
+<h1>MI PERFIL</h1>
+<p class="muted">Tu espacio personal dentro de la parrilla.</p>
+
+<section class="panel">
+<div class="profile-top">
+<div class="avatar">M</div>
+<div>
+<div class="muted">PILOTO MOTORSPORT</div>
+<h2>Mi cuenta</h2>
+<p class="muted">Tu nombre aparecerá aquí al iniciar sesión.</p>
+</div>
+</div>
+
+<div class="stats">
+<div class="stat">
+<small>ROLL ACTUAL</small>
+<strong>Por asignar</strong>
+</div>
+<div class="stat">
+<small>RACE POINTS</small>
+<strong>0 RP</strong>
+</div>
+<div class="stat">
+<small>INGRESO</small>
+<strong>Por registrar</strong>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>Solicitar cambio de roll</h2>
+<p class="note">Puedes solicitar un cambio de nombre o roll. La administración deberá revisar y aprobar tu solicitud antes de actualizar tu perfil.</p>
+
+<form onsubmit="event.preventDefault();alert('Esta función estará disponible cuando conectemos el sistema de cuentas.');">
+<label>Nuevo nombre</label>
+<input type="text" placeholder="Escribe tu nuevo nombre">
+
+<label>Nuevo roll</label>
+<input type="text" placeholder="Escribe tu nuevo roll">
+
+<label>Motivo de la solicitud</label>
+<textarea rows="4" placeholder="Cuéntanos por qué deseas cambiarlo"></textarea>
+
+<button type="submit">ENVIAR SOLICITUD</button>
+</form>
+</section>
+
+<section class="panel">
+<h2>Historial de cambios</h2>
+<p class="note">Aquí aparecerán tus solicitudes anteriores y las decisiones de administración.</p>
+</section>
+
+</main>
+
+<footer>MOTORSPORT © 2027 · THE FIRST GRID</footer>
+</body>
+</html>
