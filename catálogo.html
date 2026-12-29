@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo | MOTORSPORT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#f5f5f5;font-family:Arial,sans-serif}
+header{padding:22px;border-bottom:1px solid #292929}
+.logo{font-size:22px;font-weight:900;letter-spacing:3px}
+.logo span{color:#e32636}
+main{max-width:1050px;margin:auto;padding:30px 20px}
+.back{color:#e32636;text-decoration:none;font-size:12px;letter-spacing:2px}
+h1{font-size:38px;margin:30px 0 10px}
+.muted{color:#929292}
+.hero{margin-top:25px;padding:28px;background:linear-gradient(120deg,#241014,#111);border:1px solid #74303a}
+.hero strong{font-size:25px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.category{padding:17px;text-align:center;background:#151515;border:1px solid #292929}
+.category strong{font-size:14px}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:20px}
+.product{background:#151515;border:1px solid #292929;padding:20px}
+.product-image{height:130px;background:linear-gradient(135deg,#242424,#101010);display:grid;place-items:center;color:#e32636;font-size:32px}
+.product h2{font-size:17px;margin-bottom:7px}
+.price{color:#e32636;font-weight:bold}
+.product p{color:#929292;font-size:12px}
+.tag{font-size:10px;color:#aaa;letter-spacing:2px}
+button{background:#e32636;color:white;border:0;padding:12px;width:100%;font-weight:bold;margin-top:10px}
+.note{margin-top:25px;padding:18px;background:#111;border:1px solid #292929;color:#929292;font-size:12px;line-height:1.6}
+footer{text-align:center;padding:25px;color:#777;border-top:1px solid #292929;margin-top:50px;font-size:10px}
+@media(max-width:600px){.categories{grid-template-columns:1fr}.products{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">MOTOR<span>SPORT</span></div>
+</header>
+
+<main>
+
+<a class="back" href="index.html">← VOLVER AL INICIO</a>
+
+<h1>CATÁLOGO</h1>
+<p class="muted">Choose your next machine.</p>
+
+<section class="hero">
+<p class="tag">MOTORSPORT MARKET</p>
+<strong>THE COLLECTION</strong>
+<p class="muted">Encuentra tu próximo vehículo y personaliza tu garaje.</p>
+</section>
+
+<section class="categories">
+<div class="category"><strong>CARROS</strong></div>
+<div class="category"><strong>MOTOCICLETAS</strong></div>
+<div class="category"><strong>CASCOS</strong></div>
+</section>
+
+<h2>VEHÍCULOS DESTACADOS</h2>
+
+<section class="products">
+
+<div class="product">
+<div class="product-image">CAR</div>
+<p class="tag">CLASSIC COLLECTION</p>
+<h2>Classic Car</h2>
+<p>Un clásico para comenzar tu colección.</p>
+<div class="price">100 RP</div>
+<button type="button" onclick="alert('Las compras estarán disponibles al conectar las cuentas y Race Points.')">ADQUIRIR</button>
+</div>
+
+<div class="product">
+<div class="product-image">BIKE</div>
+<p class="tag">SPORT COLLECTION</p>
+<h2>Sport Bike</h2>
+<p>Una motocicleta para tu garaje.</p>
+<div class="price">150 RP</div>
+<button type="button" onclick="alert('Las compras estarán disponibles al conectar las cuentas y Race Points.')">ADQUIRIR</button>
+</div>
+
+<div class="product">
+<div class="product-image">GT</div>
+<p class="tag">PREMIUM COLLECTION</p>
+<h2>Supercar</h2>
+<p>Una pieza premium para tu colección.</p>
+<div class="price">250 RP</div>
+<button type="button" onclick="alert('Las compras estarán disponibles al conectar las cuentas y Race Points.')">ADQUIRIR</button>
+</div>
+
+<div class="product">
+<div class="product-image">HYPER</div>
+<p class="tag">ELITE COLLECTION</p>
+<h2>Hyper Bike</h2>
+<p>Una motocicleta de colección exclusiva.</p>
+<div class="price">300 RP</div>
+<button type="button" onclick="alert('Las compras estarán disponibles al conectar las cuentas y Race Points.')">ADQUIRIR</button>
+</div>
+
+</section>
+
+<div class="note">
+<strong>INFORMACIÓN DE COMPRA</strong>
+<p>Los precios están expresados en Race Points. Las compras reales, la verificación del saldo y la entrega al garaje se habilitarán al conectar la base de datos.</p>
+</div>
+
+</main>
+
+<footer>MOTORSPORT © 2027 · THE FIRST GRID</footer>
+
+</body>
+</html>
