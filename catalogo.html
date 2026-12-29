@@ -69,7 +69,7 @@ footer{text-align:center;padding:25px;color:#777;margin-top:40px}
 <script>
 const productsEl = document.getElementById("products");
 console.log("SUPABASE CLIENT:", typeof supabaseClient);
-const statusEl = document.getElementById("catalog-status");
+statusEl.textContent = "Supabase: " + typeof supabaseClient; document.getElementById("catalog-status");
 let allItems = [];
 let activeFilter = "TODOS";
 
