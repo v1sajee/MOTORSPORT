@@ -68,8 +68,9 @@ footer{text-align:center;padding:25px;color:#777;margin-top:40px}
 <script src="supabase-config.js"></script>
 <script>
 const productsEl = document.getElementById("products");
+const statusEl = document.getElementById("catalog-status");
 console.log("SUPABASE CLIENT:", typeof supabaseClient);
-statusEl.textContent = "Supabase: " + typeof supabaseClient; document.getElementById("catalog-status");
+statusEl.textContent = "Supabase: " + typeof supabaseClient;
 let allItems = [];
 let activeFilter = "TODOS";
 
