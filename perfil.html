@@ -42,26 +42,26 @@ footer{text-align:center;padding:25px;color:#777;border-top:1px solid #292929;ma
 
 <section class="panel">
 <div class="profile-top">
-<div class="avatar">M</div>
+<div class="avatar" id="avatar">M</div>
 <div>
 <div class="muted">PILOTO MOTORSPORT</div>
-<h2>Mi cuenta</h2>
-<p class="muted">Tu nombre aparecerá aquí al iniciar sesión.</p>
+<h2 id="nombrePiloto">Cargando perfil...</h2>
+<p class="muted" id="estadoPerfil">Consultando tu cuenta.</p>
 </div>
 </div>
 
 <div class="stats">
 <div class="stat">
 <small>ROLL ACTUAL</small>
-<strong>Por asignar</strong>
+<strong id="rollActual">Cargando...</strong>
 </div>
 <div class="stat">
 <small>RACE POINTS</small>
-<strong>0 RP</strong>
+<strong id="saldoRP">Cargando...</strong>
 </div>
 <div class="stat">
 <small>INGRESO</small>
-<strong>Por registrar</strong>
+<strong id="fechaIngreso">Cargando...</strong>
 </div>
 </div>
 </section>
@@ -70,7 +70,7 @@ footer{text-align:center;padding:25px;color:#777;border-top:1px solid #292929;ma
 <h2>Solicitar cambio de roll</h2>
 <p class="note">Puedes solicitar un cambio de nombre o roll. La administración deberá revisar y aprobar tu solicitud antes de actualizar tu perfil.</p>
 
-<form onsubmit="event.preventDefault();alert('Esta función estará disponible cuando conectemos el sistema de cuentas.');">
+<form onsubmit="event.preventDefault();alert('Conectaremos las solicitudes en el siguiente paso.');">
 <label>Nuevo nombre</label>
 <input type="text" placeholder="Escribe tu nuevo nombre">
 
@@ -92,5 +92,67 @@ footer{text-align:center;padding:25px;color:#777;border-top:1px solid #292929;ma
 </main>
 
 <footer>MOTORSPORT © 2027 · THE FIRST GRID</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
+<script>
+async function cargarPerfil() {
+  const { data: sesionData, error: sesionError } =
+    await supabaseClient.auth.getSession();
+
+  if (sesionError || !sesionData.session) {
+    window.location.href = "acceso.html";
+    return;
+  }
+
+  const usuario = sesionData.session.user;
+
+  const { data: perfil, error: errorPerfil } =
+    await supabaseClient
+      .from("profiles")
+      .select("display_name, role")
+      .eq("user_id", usuario.id)
+      .single();
+
+  if (errorPerfil) {
+    document.getElementById("estadoPerfil").textContent =
+      "No se pudo cargar tu perfil.";
+    return;
+  }
+
+  const nombre = perfil.display_name || "Piloto";
+
+  document.getElementById("nombrePiloto").textContent = nombre;
+  document.getElementById("avatar").textContent =
+    nombre.charAt(0).toUpperCase();
+  document.getElementById("rollActual").textContent =
+    perfil.role || "Por asignar";
+  document.getElementById("estadoPerfil").textContent =
+    "Sesión iniciada correctamente.";
+
+  const { data: billetera, error: errorBilletera } =
+    await supabaseClient
+      .from("wallets")
+      .select("balance")
+      .eq("user_id", usuario.id)
+      .single();
+
+  if (!errorBilletera && billetera) {
+    document.getElementById("saldoRP").textContent =
+      billetera.balance + " RP";
+  } else {
+    document.getElementById("saldoRP").textContent = "No disponible";
+  }
+
+  if (usuario.created_at) {
+    document.getElementById("fechaIngreso").textContent =
+      new Date(usuario.created_at).toLocaleDateString("es-CO");
+  }
+}
+
+cargarPerfil();
+</script>
+
 </body>
 </html>
