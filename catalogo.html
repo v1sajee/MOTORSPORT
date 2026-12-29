@@ -120,9 +120,6 @@ async function loadCatalog() {
   } catch (error) {
     console.error("ERROR REAL DE SUPABASE:", error);
 statusEl.textContent = "Error: " + error.message;
-    statusEl.textContent =
-      "No se pudo cargar el catálogo. Revisa la conexión con Supabase.";
-  }
 }
 
 document.querySelectorAll("[data-filter]").forEach(button => {
