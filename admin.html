@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel | MOTORSPORT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#f5f5f5;font-family:Arial,sans-serif}
+header{background:#151515;padding:22px;text-align:center;border-bottom:3px solid #e32636}
+header h1{letter-spacing:4px;margin:0}
+header p{color:#aaa;font-size:12px;letter-spacing:3px}
+main{max-width:900px;margin:auto;padding:20px}
+a{color:#e32636;text-decoration:none}
+.back{display:inline-block;margin:10px 0 25px}
+.panel{background:#171717;border:1px solid #303030;border-radius:12px;padding:20px;margin:18px 0}
+.tag{color:#e32636;font-size:12px;letter-spacing:2px;font-weight:bold}
+.muted{color:#aaa;line-height:1.6;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:15px}
+.card{background:#202020;border:1px solid #333;border-radius:9px;padding:16px}
+.card h3{margin:0 0 8px;font-size:15px}
+.card p{color:#aaa;font-size:12px;line-height:1.5}
+.status{display:inline-block;color:#e32636;font-size:11px;margin-top:8px}
+.warning{border-left:3px solid #e32636;padding:12px;background:#241719;border-radius:5px;color:#ddd;font-size:13px;line-height:1.6}
+footer{text-align:center;color:#666;padding:30px;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>MOTORSPORT</h1>
+<p>ADMINISTRATION · CONTROL CENTER</p>
+</header>
+
+<main>
+<a class="back" href="index.html">← VOLVER AL INICIO</a>
+
+<h2>PANEL DE ADMINISTRACIÓN</h2>
+<p class="muted">Centro de control y gestión de la plataforma MOTORSPORT.</p>
+
+<section class="panel">
+<div class="tag">ADMINISTRATOR ACCESS</div>
+<h2>Administración principal</h2>
+<p class="muted">Este panel está destinado exclusivamente a la cuenta autorizada de administración de la plataforma.</p>
+<div class="warning">
+Acceso restringido. La administración del team no concede automáticamente permisos de administración de la plataforma.
+</div>
+</section>
+
+<section class="panel">
+<div class="tag">MEMBER MANAGEMENT</div>
+<h2>Gestión de miembros</h2>
+<div class="grid">
+<div class="card">
+<h3>Miembros</h3>
+<p>Consultar perfiles, nombres y rolls registrados.</p>
+<span class="status">GESTIÓN DE CUENTAS</span>
+</div>
+<div class="card">
+<h3>Cambios de roll</h3>
+<p>Revisar, aprobar o rechazar solicitudes de cambio.</p>
+<span class="status">SOLICITUDES</span>
+</div>
+<div class="card">
+<h3>Historial</h3>
+<p>Consultar cambios de nombre y roll realizados.</p>
+<span class="status">REGISTROS</span>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<div class="tag">RACE POINTS CONTROL</div>
+<h2>Gestión de RP</h2>
+<div class="grid">
+<div class="card">
+<h3>Agregar RP</h3>
+<p>Asignar Race Points a un miembro con un motivo obligatorio.</p>
+</div>
+<div class="card">
+<h3>Descontar RP</h3>
+<p>Registrar descuentos autorizados en las billeteras.</p>
+</div>
+<div class="card">
+<h3>Transacciones</h3>
+<p>Consultar movimientos, saldos anteriores y actualizados.</p>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<div class="tag">CATALOG MANAGEMENT</div>
+<h2>Administración del catálogo</h2>
+<div class="grid">
+<div class="card">
+<h3>Agregar productos</h3>
+<p>Publicar carros, motocicletas, cascos y accesorios.</p>
+</div>
+<div class="card">
+<h3>Editar productos</h3>
+<p>Modificar nombres, imágenes, categorías y precios.</p>
+</div>
+<div class="card">
+<h3>Productos especiales</h3>
+<p>Crear artículos privados o públicos y administrar su visibilidad.</p>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<div class="tag">CUSTOMIZATION REQUESTS</div>
+<h2>Personalizaciones</h2>
+<p class="muted">Consultar solicitudes, establecer precios y aceptar o rechazar trabajos de personalización.</p>
+</section>
+
+<section class="panel">
+<div class="tag">SEASON MANAGEMENT</div>
+<h2>Temporadas y reconocimientos</h2>
+<p class="muted">Gestionar temporadas, clasificaciones, logros y archivo histórico.</p>
+</section>
+
+<section class="panel">
+<div class="tag">COMMUNITY CONTROL</div>
+<h2>Control de la comunidad</h2>
+<div class="grid">
+<div class="card">
+<h3>Advertencias</h3>
+<p>Registrar y consultar advertencias de miembros.</p>
+</div>
+<div class="card">
+<h3>Sanciones</h3>
+<p>Administrar el registro de sanciones.</p>
+</div>
+<div class="card">
+<h3>Notificaciones</h3>
+<p>Gestionar avisos y comunicaciones de la plataforma.</p>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<div class="tag">SECURITY</div>
+<h2>Seguridad y permisos</h2>
+<p class="muted">Los permisos administrativos deben verificarse mediante autenticación y controles de seguridad en la base de datos.</p>
+<div class="warning">
+Esta página es únicamente la interfaz visual. Todavía no está conectada a Supabase ni protegida por permisos reales. No introduzcas datos sensibles aquí.
+</div>
+</section>
+
+</main>
+
+<footer>MOTORSPORT © 2027 · BUILT FOR THE RACE</footer>
+</body>
+</html>
