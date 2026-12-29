@@ -152,7 +152,7 @@ statusEl.textContent = "La función del catálogo se está ejecutando";
   try {
     const { data, error } = await supabaseClient
       .from("catalog_items")
-      .select("id, category, name, description, price, available, imagen_url, color_images")
+      .select("id, category, name, description, price, available, image_url, color_images")
       .eq("available", true)
       .order("category")
       .order("name");
