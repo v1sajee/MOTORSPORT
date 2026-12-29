@@ -7,50 +7,24 @@
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#090909;
- color:#f5f5f5;
- font-family:Arial,sans-serif;
-}
-header{
- background:#151515;
- padding:22px;
- border-bottom:3px solid #e32636;
- text-align:center;
-}
+body{margin:0;background:#090909;color:#f5f5f5;font-family:Arial,sans-serif}
+header{background:#151515;padding:22px;border-bottom:3px solid #e32636;text-align:center}
 header h1{letter-spacing:4px;margin:0}
 header p{color:#aaa;font-size:12px;letter-spacing:3px}
 main{max-width:850px;margin:auto;padding:20px}
 a{color:#e32636;text-decoration:none}
 .back{display:inline-block;margin:10px 0 25px}
 h2{font-size:23px}
-.panel{
- background:#171717;
- border:1px solid #303030;
- border-radius:12px;
- padding:20px;
- margin:18px 0;
-}
-.tag{
- color:#e32636;
- font-size:12px;
- letter-spacing:2px;
- font-weight:bold;
-}
-.notice{
- background:#202020;
- border-left:3px solid #e32636;
- padding:15px;
- border-radius:6px;
- margin:12px 0;
-}
+.panel{background:#171717;border:1px solid #303030;border-radius:12px;padding:20px;margin:18px 0}
+.tag{color:#e32636;font-size:12px;letter-spacing:2px;font-weight:bold}
+.notice{background:#202020;border-left:3px solid #e32636;padding:15px;border-radius:6px;margin:12px 0}
 .notice h3{font-size:15px;margin:0 0 8px}
 .notice p{color:#aaa;font-size:13px;line-height:1.5;margin:0}
 .date{color:#e32636;font-size:11px;margin-top:10px}
 .empty{text-align:center;color:#888;padding:25px 5px}
 .muted{color:#aaa;line-height:1.6}
 footer{text-align:center;color:#666;padding:30px;font-size:12px}
+.estado{color:#aaa;font-size:13px;margin-top:15px}
 </style>
 </head>
 
@@ -70,22 +44,16 @@ footer{text-align:center;color:#666;padding:30px;font-size:12px}
 
 <section class="panel">
 <div class="tag">ACCOUNT NOTIFICATIONS</div>
-
-<div class="notice">
-<h3>Bienvenido a MOTORSPORT</h3>
-<p>Este será tu centro de notificaciones. Aquí aparecerán los avisos relacionados con tu cuenta, Race Points, solicitudes y reconocimientos.</p>
-<div class="date">MENSAJE DE BIENVENIDA</div>
+<div id="listaNotificaciones">
+<div class="empty">Cargando notificaciones...</div>
 </div>
-
-<div class="empty">
-No tienes más notificaciones por el momento.
-</div>
+<p class="estado" id="estado"></p>
 </section>
 
 <section class="panel">
 <div class="tag">IMPORTANT UPDATES</div>
 <h2>Avisos importantes</h2>
-<div class="empty">No hay avisos nuevos.</div>
+<div class="empty">Aquí aparecerán las novedades importantes.</div>
 </section>
 
 </main>
@@ -93,6 +61,73 @@ No tienes más notificaciones por el momento.
 <footer>
 MOTORSPORT © 2027 · BUILT FOR THE RACE
 </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
+<script>
+async function cargarNotificaciones() {
+  const lista = document.getElementById("listaNotificaciones");
+  const estado = document.getElementById("estado");
+
+  const { data: sesion, error: errorSesion } =
+    await supabaseClient.auth.getSession();
+
+  if (errorSesion || !sesion.session) {
+    lista.innerHTML =
+      '<div class="empty">Inicia sesión para consultar tus notificaciones.</div>';
+    return;
+  }
+
+  const usuario = sesion.session.user;
+
+  const { data, error } = await supabaseClient
+    .from("notifications")
+    .select("id, title, message, notification_type, is_read, created_at")
+    .eq("user_id", usuario.id)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    lista.innerHTML =
+      '<div class="empty">No se pudieron cargar las notificaciones.</div>';
+    estado.textContent = error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    lista.innerHTML =
+      '<div class="empty">No tienes notificaciones por el momento.</div>';
+    return;
+  }
+
+  lista.innerHTML = "";
+
+  data.forEach(aviso => {
+    const tarjeta = document.createElement("div");
+    tarjeta.className = "notice";
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = aviso.title || "Aviso MOTORSPORT";
+
+    const mensaje = document.createElement("p");
+    mensaje.textContent = aviso.message || "";
+
+    const fecha = document.createElement("div");
+    fecha.className = "date";
+    fecha.textContent =
+      new Date(aviso.created_at).toLocaleString("es-CO") +
+      (aviso.is_read ? " · LEÍDA" : " · NUEVA");
+
+    tarjeta.appendChild(titulo);
+    tarjeta.appendChild(mensaje);
+    tarjeta.appendChild(fecha);
+
+    lista.appendChild(tarjeta);
+  });
+}
+
+cargarNotificaciones();
+</script>
 
 </body>
 </html>
