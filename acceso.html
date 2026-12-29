@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acceso | MOTORSPORT</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #090909;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.panel {
+  width: 100%;
+  max-width: 420px;
+  background: #151515;
+  border: 1px solid #333;
+  border-top: 4px solid #e21b2d;
+  padding: 30px 24px;
+}
+
+.logo {
+  color: #e21b2d;
+  font-size: 13px;
+  letter-spacing: 5px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.sub {
+  color: #999;
+  font-size: 13px;
+  margin-bottom: 28px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  background: #090909;
+  border: 1px solid #444;
+  color: white;
+  outline: none;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  background: #e21b2d;
+  color: white;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.secondary {
+  background: #292929;
+}
+
+#mensaje {
+  color: #ddd;
+  font-size: 13px;
+  margin-top: 18px;
+  line-height: 1.5;
+}
+
+a {
+  color: #e21b2d;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="panel">
+  <div class="logo">MOTORSPORT</div>
+  <h1>DRIVER ACCESS</h1>
+  <p class="sub">Accede a tu cuenta de piloto.</p>
+
+  <input id="email" type="email"
+    placeholder="Correo electrónico">
+
+  <input id="password" type="password"
+    placeholder="Contraseña">
+
+  <button onclick="iniciarSesion()">
+    INICIAR SESIÓN
+  </button>
+
+  <button class="secondary" onclick="registrar()">
+    CREAR CUENTA
+  </button>
+
+  <p id="mensaje"></p>
+
+  <p style="font-size:13px;margin-top:25px;">
+    <a href="index.html">← VOLVER AL INICIO</a>
+  </p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
+<script>
+const mensaje = document.getElementById("mensaje");
+
+async function iniciarSesion() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || !password) {
+    mensaje.textContent = "Completa el correo y la contraseña.";
+    return;
+  }
+
+  mensaje.textContent = "Verificando acceso...";
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    mensaje.textContent = "No se pudo iniciar sesión: " + error.message;
+    return;
+  }
+
+  mensaje.textContent = "¡Bienvenido a MOTORSPORT!";
+  window.location.href = "perfil.html";
+}
+
+async function registrar() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || !password) {
+    mensaje.textContent = "Completa el correo y la contraseña.";
+    return;
+  }
+
+  if (password.length < 6) {
+    mensaje.textContent = "La contraseña debe tener al menos 6 caracteres.";
+    return;
+  }
+
+  mensaje.textContent = "Creando cuenta...";
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email,
+    password
+  });
+
+  if (error) {
+    mensaje.textContent = "No se pudo crear la cuenta: " + error.message;
+    return;
+  }
+
+  mensaje.textContent = data.session
+    ? "Cuenta creada. Ya puedes iniciar sesión."
+    : "Cuenta creada. Revisa tu correo para confirmar el registro.";
+}
+</script>
+
+</body>
+</html>
