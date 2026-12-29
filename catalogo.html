@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -10,103 +11,131 @@ body{margin:0;background:#090909;color:#f5f5f5;font-family:Arial,sans-serif}
 header{padding:22px;border-bottom:1px solid #292929}
 .logo{font-size:22px;font-weight:900;letter-spacing:3px}
 .logo span{color:#e32636}
-main{max-width:1050px;margin:auto;padding:30px 20px}
-.back{color:#e32636;text-decoration:none;font-size:12px;letter-spacing:2px}
-h1{font-size:38px;margin:30px 0 10px}
+main{max-width:1100px;margin:auto;padding:28px 18px}
+.back{color:#e32636;text-decoration:none;font-size:12px}
+h1{font-size:36px;margin-top:28px}
 .muted{color:#929292}
-.hero{margin-top:25px;padding:28px;background:linear-gradient(120deg,#241014,#111);border:1px solid #74303a}
-.hero strong{font-size:25px}
-.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
-.category{padding:17px;text-align:center;background:#151515;border:1px solid #292929}
-.category strong{font-size:14px}
-.products{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:20px}
-.product{background:#151515;border:1px solid #292929;padding:20px}
-.product-image{height:130px;background:linear-gradient(135deg,#242424,#101010);display:grid;place-items:center;color:#e32636;font-size:32px}
-.product h2{font-size:17px;margin-bottom:7px}
-.price{color:#e32636;font-weight:bold}
-.product p{color:#929292;font-size:12px}
-.tag{font-size:10px;color:#aaa;letter-spacing:2px}
-button{background:#e32636;color:white;border:0;padding:12px;width:100%;font-weight:bold;margin-top:10px}
-.note{margin-top:25px;padding:18px;background:#111;border:1px solid #292929;color:#929292;font-size:12px;line-height:1.6}
-footer{text-align:center;padding:25px;color:#777;border-top:1px solid #292929;margin-top:50px;font-size:10px}
-@media(max-width:600px){.categories{grid-template-columns:1fr}.products{grid-template-columns:1fr}}
+.hero{margin-top:22px;padding:25px;background:#241014;border:1px solid #74303a}
+.tag{font-size:10px;color:#ff5967;letter-spacing:2px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.filters button{background:#171717;color:white;border:1px solid #333;padding:11px;cursor:pointer}
+.filters button.active{background:#e32636}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.product{background:#151515;border:1px solid #292929;padding:18px}
+.product h2{font-size:17px}
+.description{color:#aaa;font-size:13px;line-height:1.6;white-space:pre-line}
+.price{color:#ff4655;font-weight:bold;font-size:18px;margin-top:12px}
+.status,.note{padding:16px;background:#111;border:1px solid #292929;color:#aaa;margin:18px 0;font-size:13px;line-height:1.6}
+footer{text-align:center;padding:25px;color:#777;margin-top:40px}
+@media(max-width:600px){.products{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
-<header>
-<div class="logo">MOTOR<span>SPORT</span></div>
-</header>
-
+<header><div class="logo">MOTOR<span>SPORT</span></div></header>
 <main>
-
 <a class="back" href="index.html">← VOLVER AL INICIO</a>
-
 <h1>CATÁLOGO</h1>
-<p class="muted">Choose your next machine.</p>
+<p class="muted">Elige tu próxima máquina para el garaje.</p>
 
 <section class="hero">
 <p class="tag">MOTORSPORT MARKET</p>
-<strong>THE COLLECTION</strong>
-<p class="muted">Encuentra tu próximo vehículo y personaliza tu garaje.</p>
+<h2>THE COLLECTION</h2>
+<p class="muted">Vehículos, combos con casco incluido y cascos básicos.</p>
 </section>
 
-<section class="categories">
-<div class="category"><strong>CARROS</strong></div>
-<div class="category"><strong>MOTOCICLETAS</strong></div>
-<div class="category"><strong>CASCOS</strong></div>
-</section>
+<nav class="filters">
+<button class="active" data-filter="TODOS">TODO</button>
+<button data-filter="CLASSIC CAR">CLASSIC CAR</button>
+<button data-filter="SPORT BIKE">SPORT BIKE</button>
+<button data-filter="SUPER CAR">SUPER CAR</button>
+<button data-filter="HYPER BIKE">HYPER BIKE</button>
+<button data-filter="CASCOS BÁSICOS">CASCOS</button>
+</nav>
 
-<h2>VEHÍCULOS DESTACADOS</h2>
-
-<section class="products">
-
-<div class="product">
-<div class="product-image">CAR</div>
-<p class="tag">CLASSIC COLLECTION</p>
-<h2>Classic Car</h2>
-<p>Un clásico para comenzar tu colección.</p>
-<div class="price">100 RP</div>
-<button type="button" onclick="alert('Las compras estarán disponibles al conectar las cuentas y Race Points.')">ADQUIRIR</button>
-</div>
-
-<div class="product">
-<div class="product-image">BIKE</div>
-<p class="tag">SPORT COLLECTION</p>
-<h2>Sport Bike</h2>
-<p>Una motocicleta para tu garaje.</p>
-<div class="price">150 RP</div>
-<button type="button" onclick="alert('Las compras estarán disponibles al conectar las cuentas y Race Points.')">ADQUIRIR</button>
-</div>
-
-<div class="product">
-<div class="product-image">GT</div>
-<p class="tag">PREMIUM COLLECTION</p>
-<h2>Supercar</h2>
-<p>Una pieza premium para tu colección.</p>
-<div class="price">250 RP</div>
-<button type="button" onclick="alert('Las compras estarán disponibles al conectar las cuentas y Race Points.')">ADQUIRIR</button>
-</div>
-
-<div class="product">
-<div class="product-image">HYPER</div>
-<p class="tag">ELITE COLLECTION</p>
-<h2>Hyper Bike</h2>
-<p>Una motocicleta de colección exclusiva.</p>
-<div class="price">300 RP</div>
-<button type="button" onclick="alert('Las compras estarán disponibles al conectar las cuentas y Race Points.')">ADQUIRIR</button>
-</div>
-
-</section>
+<div id="catalog-status" class="status">Cargando catálogo...</div>
+<section id="products" class="products"></section>
 
 <div class="note">
 <strong>INFORMACIÓN DE COMPRA</strong>
-<p>Los precios están expresados en Race Points. Las compras reales, la verificación del saldo y la entrega al garaje se habilitarán al conectar la base de datos.</p>
+<p>Los combos de motocicleta incluyen un casco a juego sin coste adicional separado.</p>
+<p>Los precios están expresados en Race Points. Las compras y entregas al garaje se habilitarán en una siguiente etapa.</p>
 </div>
-
 </main>
 
 <footer>MOTORSPORT © 2027 · THE FIRST GRID</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+const productsEl = document.getElementById("products");
+const statusEl = document.getElementById("catalog-status");
+let allItems = [];
+let activeFilter = "TODOS";
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[char]));
+}
+
+function renderItems() {
+  const items = activeFilter === "TODOS"
+    ? allItems
+    : allItems.filter(item => item.category === activeFilter);
+
+  if (!items.length) {
+    productsEl.innerHTML =
+      '<div class="status">Todavía no hay artículos cargados en esta categoría.</div>';
+    return;
+  }
+
+  productsEl.innerHTML = items.map(item => {
+    return `<article class="product">
+      <p class="tag">${escapeHTML(item.category)}</p>
+      <h2>${escapeHTML(item.name)}</h2>
+      <div class="description">${escapeHTML(item.description || "")}</div>
+      <div class="price">${Number(item.price).toLocaleString("es-CO")} RP</div>
+    </article>`;
+  }).join("");
+}
+
+async function loadCatalog() {
+  try {
+    const { data, error } = await supabaseClient
+      .from("catalog_items")
+      .select("id, category, name, description, price, available")
+      .eq("available", true)
+      .order("category")
+      .order("name");
+
+    if (error) throw error;
+
+    allItems = data || [];
+
+    statusEl.textContent = allItems.length
+      ? allItems.length + " artículos disponibles."
+      : "Conexión correcta. Falta cargar los artículos en Supabase.";
+
+    renderItems();
+  } catch (error) {
+    console.error(error);
+    statusEl.textContent =
+      "No se pudo cargar el catálogo. Revisa la conexión con Supabase.";
+  }
+}
+
+document.querySelectorAll("[data-filter]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll("[data-filter]").forEach(b =>
+      b.classList.remove("active")
+    );
+    button.classList.add("active");
+    activeFilter = button.dataset.filter;
+    renderItems();
+  });
+});
+
+loadCatalog();
+</script>
 </body>
 </html>
