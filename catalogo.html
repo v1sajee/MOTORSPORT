@@ -92,16 +92,61 @@ function renderItems() {
   }
 
   productsEl.innerHTML = items.map(item => {
+    const colors = item.color_images || {};
+    const colorNames = Object.keys(colors);
+    const isSilvia = item.name.toLowerCase().includes("silvia s15");
+
+    const defaultImage = item.imagen_url ||
+      (isSilvia && colorNames.length ? colors[colorNames[0]] : "");
+
     return `<article class="product">
       <p class="tag">${escapeHTML(item.category)}</p>
+
+      ${defaultImage ? `
+        <img
+          id="car-image-${item.id}"
+          src="${escapeHTML(defaultImage)}"
+          alt="${escapeHTML(item.name)}"
+          style="width:100%;height:190px;object-fit:contain;background:#0b0b0b;border-radius:8px;"
+        >
+      ` : ""}
+
       <h2>${escapeHTML(item.name)}</h2>
-      <div class="description">${escapeHTML(item.description || "")}</div>
-      <div class="price">${Number(item.price).toLocaleString("es-CO")} RP</div>
+
+      <div class="description">
+        ${escapeHTML(item.description || "")}
+      </div>
+
+      ${isSilvia && colorNames.length ? `
+        <p style="color:#aaa;font-size:12px;">ELIGE EL COLOR</p>
+        <select
+          onchange="changeSilviaColor('${item.id}', this.value)"
+          style="width:100%;padding:12px;background:#222;color:white;border:1px solid #444;"
+        >
+          ${colorNames.map(color =>
+            `<option value="${escapeHTML(color)}">${escapeHTML(color)}</option>`
+          ).join("")}
+        </select>
+      ` : ""}
+
+      <div class="price">
+        🪙 ${Number(item.price).toLocaleString("es-CO")} RP
+      </div>
     </article>`;
   }).join("");
 }
 
+function changeSilviaColor(id, color) {
+  const item = allItems.find(product => String(product.id) === String(id));
+  if (!item || !item.color_images) return;
 
+  const image = document.getElementById("car-image-" + id);
+  if (image && item.color_images[color]) {
+    image.src = item.color_images[color];
+  }
+}
+
+ 
 async function loadCatalog() {
 statusEl.textContent = "La función del catálogo se está ejecutando";
   try {
