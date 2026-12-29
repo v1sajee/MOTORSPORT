@@ -96,7 +96,7 @@ function renderItems() {
     const colorNames = Object.keys(colors);
     const isSilvia = item.name.toLowerCase().includes("silvia s15");
 
-    const defaultImage = item.imagen_url ||
+    const defaultImage = item.image_url ||
       (isSilvia && colorNames.length ? colors[colorNames[0]] : "");
 
     return `<article class="product">
