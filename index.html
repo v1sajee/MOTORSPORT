@@ -3,85 +3,251 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MOTORSPORT — The First Grid</title>
+<title>MOTORSPORT | The First Grid</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#090a0c;color:#f5f5f5;font-family:Arial,sans-serif}
-header{height:70px;padding:0 22px;border-bottom:1px solid #292a2d;display:flex;align-items:center;justify-content:space-between;background:#101114}
-.logo{font-size:21px;font-weight:900;letter-spacing:2px}
-.logo span{color:#e52b3b}
-.menu{color:#aaa;font-size:11px;letter-spacing:2px}
-.container{max-width:1100px;margin:auto;padding:25px 18px}
-.hero{min-height:310px;padding:35px 25px;background:linear-gradient(110deg,#202124,#101114 65%,#290d12);border-left:4px solid #e52b3b;display:flex;flex-direction:column;justify-content:center}
-.tag{color:#ef3949;font-size:11px;letter-spacing:4px;font-weight:bold;margin-bottom:18px}
-h1{font-size:clamp(40px,9vw,76px);line-height:.95;letter-spacing:-3px;font-weight:900}
-h1 span{color:#e52b3b}
-.subtitle{margin-top:18px;color:#aaa;font-size:13px;line-height:1.7;max-width:450px}
-.season{margin-top:25px;border:1px solid #a72a35;padding:12px;width:fit-content;font-size:10px;letter-spacing:2px}
-.section{margin-top:38px}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
-.section-head h2{font-size:12px;letter-spacing:3px}
-.section-head span{color:#e52b3b;font-size:10px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{background:#141518;border:1px solid #292a2e;padding:19px;min-height:125px}
-.card .number{color:#e52b3b;font-size:10px;letter-spacing:2px;margin-bottom:13px}
-.card h3{font-size:15px;margin-bottom:8px}
-.card p{font-size:11px;color:#888;line-height:1.6}
-.season-card{background:#151619;border:1px solid #292a2e;padding:22px}
-.season-card strong{font-size:19px;display:block;margin:8px 0}
-.season-card p{font-size:11px;color:#999;line-height:1.6}
-.line{height:3px;background:#e52b3b;width:45px;margin:15px 0}
-footer{text-align:center;padding:30px 15px;border-top:1px solid #292a2e;color:#777;font-size:10px;letter-spacing:2px;margin-top:40px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:55px}.container{padding:35px 25px}}
+:root {
+  --bg: #090909;
+  --panel: #151515;
+  --red: #e32636;
+  --white: #f5f5f5;
+  --gray: #929292;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px;
+  border-bottom: 1px solid #292929;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.logo span {
+  color: var(--red);
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 35px 20px;
+}
+
+.hero {
+  padding: 45px 25px;
+  border: 1px solid #333;
+  background: linear-gradient(120deg, #191919, #090909);
+}
+
+.eyebrow {
+  color: var(--red);
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: clamp(38px, 8vw, 76px);
+  margin: 20px 0;
+  line-height: .95;
+}
+
+.hero p {
+  color: var(--gray);
+  line-height: 1.6;
+}
+.season {
+  margin: 25px 0 40px;
+  padding: 20px;
+  background: #171717;
+  border: 1px solid #292929;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.season strong {
+  display: block;
+  font-size: 18px;
+  margin-top: 7px;
+}
+
+.season small {
+  color: var(--gray);
+  letter-spacing: 2px;
+}
+
+.section-title {
+  font-size: 13px;
+  letter-spacing: 3px;
+  margin: 35px 0 18px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+}
+
+.card {
+  text-decoration: none;
+  color: var(--white);
+  background: var(--panel);
+  border: 1px solid #292929;
+  padding: 23px 18px;
+  min-height: 125px;
+  transition: .2s;
+}
+
+.card:hover {
+  border-color: var(--red);
+  transform: translateY(-3px);
+}
+
+.number {
+  color: var(--red);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.card h2 {
+  font-size: 16px;
+  margin: 16px 0 7px;
+}
+
+.card p {
+  font-size: 12px;
+  color: var(--gray);
+  margin: 0;
+}
+
+footer {
+  border-top: 1px solid #292929;
+  padding: 25px;
+  text-align: center;
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 50px;
+}
+
+@media(max-width:650px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .card {
+    padding: 18px 13px;
+  }
+}
 </style>
 </head>
 <body>
+
 <header>
- <div class="logo">MOTOR<span>SPORT</span></div>
- <div class="menu">OFFICIAL PLATFORM · 2027</div>
+  <div class="logo">MOTOR<span>SPORT</span></div>
+  <div class="eyebrow">OFFICIAL COMMUNITY · 2027</div>
 </header>
 
-<main class="container">
+<main>
+
 <section class="hero">
- <div class="tag">WELCOME TO THE GRID</div>
- <h1>BUILT FOR<br><span>THE RACE.</span></h1>
- <p class="subtitle">Velocidad, identidad y comunidad. Un espacio creado para nuestros pilotos y para quienes forman parte de MOTORSPORT.</p>
- <div class="season">SEASON 001 — THE FIRST GRID</div>
+  <div class="eyebrow">WELCOME TO THE GRID</div>
+  <h1>BUILT FOR<br>THE RACE.</h1>
+  <p>Una comunidad. Una pasión. Una sola pista. Bienvenido a MOTORSPORT.</p>
 </section>
 
-<section class="section">
- <div class="section-head">
-  <h2>THE MOTORSPORT WORLD</h2>
-  <span>EXPLORE +</span>
- </div>
- <div class="grid">
-  <article class="card"><div class="number">01 / MEMBERS</div><h3>Miembros</h3><p>Conoce a los pilotos de nuestra comunidad.</p></article>
-  <article class="card"><div class="number">02 / MY PROFILE</div><h3>Mi perfil</h3><p>Tu identidad, información y roll.</p></article>
-  <article class="card"><div class="number">03 / RACE POINTS</div><h3>Race Points</h3><p>Tu billetera y movimientos de RP.</p></article>
-  <article class="card"><div class="number">04 / GARAGE</div><h3>Garaje</h3><p>Autos, motocicletas y cascos.</p></article>
-  <article class="card"><div class="number">05 / CATALOG</div><h3>Catálogo</h3><p>Descubre productos y personalizaciones.</p></article>
-  <article class="card"><div class="number">06 / SEASONS</div><h3>Temporadas</h3><p>Actividades, resultados y clasificación.</p></article>
-  <article class="card"><div class="number">07 / NOTIFICATIONS</div><h3>Notificaciones</h3><p>Entérate de las novedades de tu cuenta.</p></article>
-  <article class="card"><div class="number">08 / HELP CENTER</div><h3>Centro de ayuda</h3><p>Aprende a utilizar la plataforma.</p></article>
-  <article class="card"><div class="number">09 / ADMINISTRATION</div><h3>Administración</h3><p>Gestión y control de la comunidad.</p></article>
- </div>
+<section class="season">
+  <div>
+    <small>CURRENT SEASON</small>
+    <strong>SEASON 001 — THE FIRST GRID</strong>
+  </div>
+  <div class="eyebrow">JAN — FEB 2027</div>
 </section>
 
-<section class="section">
- <div class="section-head">
-  <h2>CURRENT SEASON</h2>
-  <span>2027</span>
- </div>
- <div class="season-card">
-  <div class="number">CHAMPIONSHIP · 001</div>
-  <strong>THE FIRST GRID</strong>
-  <p>ENERO — FEBRERO 2027</p>
-  <div class="line"></div>
-  <p>Una nueva temporada. Una nueva historia. Bienvenidos a la primera parrilla de MOTORSPORT.</p>
- </div>
+<div class="section-title">EXPLORE THE PLATFORM / 01</div>
+
+<section class="grid">
+
+<a class="card" href="miembros.html">
+  <div class="number">01 / COMMUNITY</div>
+  <h2>Miembros</h2>
+  <p>Conoce a los integrantes.</p>
+</a>
+
+<a class="card" href="perfil.html">
+  <div class="number">02 / ACCOUNT</div>
+  <h2>Mi perfil</h2>
+  <p>Tu cuenta y tus datos.</p>
+</a>
+
+<a class="card" href="race-points.html">
+  <div class="number">03 / CURRENCY</div>
+  <h2>Race Points</h2>
+  <p>Tu billetera y movimientos.</p>
+</a>
+
+<a class="card" href="garaje.html">
+  <div class="number">04 / COLLECTION</div>
+  <h2>Garaje</h2>
+  <p>Tu colección de vehículos.</p>
+</a>
+
+<a class="card" href="catalogo.html">
+  <div class="number">05 / MARKET</div>
+  <h2>Catálogo</h2>
+  <p>Explora los artículos.</p>
+</a>
+
+<a class="card" href="temporadas.html">
+  <div class="number">06 / CHAMPIONSHIP</div>
+  <h2>Temporadas</h2>
+  <p>Actividades y clasificación.</p>
+</a>
+
+<a class="card" href="notificaciones.html">
+  <div class="number">07 / UPDATES</div>
+  <h2>Notificaciones</h2>
+  <p>Tus avisos y novedades.</p>
+</a>
+
+<a class="card" href="ayuda.html">
+  <div class="number">08 / SUPPORT</div>
+  <h2>Centro de ayuda</h2>
+  <p>Guías y preguntas frecuentes.</p>
+</a>
+
+<a class="card" href="admin.html">
+  <div class="number">09 / CONTROL</div>
+  <h2>Administración</h2>
+  <p>Panel de gestión.</p>
+</a>
+
 </section>
 </main>
 
-<footer>MOTORSPORT © 2027 · THE FIRST GRID</footer>
+<footer>
+MOTORSPORT © 2027 · THE FIRST GRID
+</footer>
+
 </body>
 </html>
