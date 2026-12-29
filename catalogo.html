@@ -100,6 +100,7 @@ function renderItems() {
   }).join("");
 }
 
+
 async function loadCatalog() {
   try {
     const { data, error } = await supabaseClient
@@ -118,9 +119,11 @@ async function loadCatalog() {
       : "Conexión correcta. Falta cargar los artículos en Supabase.";
 
     renderItems();
+
   } catch (error) {
     console.error("ERROR REAL DE SUPABASE:", error);
-statusEl.textContent = "Error: " + error.message;
+    statusEl.textContent = "Error: " + error.message;
+  }
 }
 
 document.querySelectorAll("[data-filter]").forEach(button => {
