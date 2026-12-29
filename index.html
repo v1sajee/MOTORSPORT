@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOTORSPORT | The First Grid</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #090909;
+      color: #f5f5f5;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      padding: 22px;
+      border-bottom: 1px solid #292929;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: 3px;
+    }
+    .logo span { color: #e32636; }
+    .menu { color: #aaa; font-size: 12px; }
+    .hero {
+      padding: 75px 24px;
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(120deg, #171717, #080808);
+      border-bottom: 3px solid #e32636;
+    }
+    .tag {
+      color: #e32636;
+      font-size: 12px;
+      letter-spacing: 4px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(42px, 10vw, 85px);
+      line-height: .95;
+      font-weight: 900;
+      letter-spacing: -3px;
+    }
+    h1 span { color: #e32636; }
+    .description {
+      color: #aaa;
+      max-width: 430px;
+      line-height: 1.7;
+      margin-top: 24px;
+      font-size: 14px;
+    }
+    .season {
+      margin-top: 32px;
+      display: inline-block;
+      border: 1px solid #e32636;
+      padding: 12px 16px;
+      width: fit-content;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+    main { padding: 35px 22px; }
+    .section-title {
+      font-size: 12px;
+      color: #e32636;
+      letter-spacing: 3px;
+      margin-bottom: 18px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: #151515;
+      border: 1px solid #292929;
+      padding: 22px 15px;
+      min-height: 115px;
+    }
+    .card strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 9px;
+    }
+    .card p { color: #888; font-size: 11px; line-height: 1.5; }
+    footer {
+      padding: 25px;
+      border-top: 1px solid #292929;
+      color: #777;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">MOTOR<span>SPORT</span></div>
+    <div class="menu">OFFICIAL COMMUNITY</div>
+  </header>
+
+  <section class="hero">
+    <div class="tag">WELCOME TO THE GRID</div>
+    <h1>BUILT FOR<br><span>THE RACE.</span></h1>
+    <p class="description">
+      Un espacio para pilotos, velocidad, comunidad y pasión por el motorsport.
+      Tu historia comienza en la parrilla.
+    </p>
+    <div class="season">SEASON 001 — THE FIRST GRID</div>
+  </section>
+
+  <main>
+    <div class="section-title">EXPLORA MOTORSPORT</div>
+    <div class="grid">
+      <div class="card">
+        <strong>01 / PILOTOS</strong>
+        <p>Conoce a los miembros de la comunidad.</p>
+      </div>
+      <div class="card">
+        <strong>02 / GARAJE</strong>
+        <p>Descubre vehículos y personalizaciones.</p>
+      </div>
+      <div class="card">
+        <strong>03 / RACE POINTS</strong>
+        <p>Consulta el sistema de puntos RP.</p>
+      </div>
+      <div class="card">
+        <strong>04 / TEMPORADA</strong>
+        <p>Actividades y clasificación oficial.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    MOTORSPORT © 2027 — THE FIRST GRID
+  </footer>
+</body>
+</html>
