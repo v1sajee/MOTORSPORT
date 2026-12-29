@@ -102,6 +102,7 @@ function renderItems() {
 
 
 async function loadCatalog() {
+statusEl.textContent = "La función del catálogo se está ejecutando";
   try {
     const { data, error } = await supabaseClient
       .from("catalog_items")
