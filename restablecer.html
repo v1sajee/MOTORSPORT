@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recuperar acceso | MOTORSPORT</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #090909;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.panel {
+  width: 100%;
+  max-width: 420px;
+  background: #151515;
+  border: 1px solid #333;
+  border-top: 4px solid #e21b2d;
+  padding: 30px 24px;
+}
+
+.logo {
+  color: #e21b2d;
+  letter-spacing: 4px;
+  font-weight: bold;
+}
+
+h1 { font-size: 26px; }
+
+p {
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  background: #090909;
+  border: 1px solid #444;
+  color: white;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  background: #e21b2d;
+  color: white;
+  border: none;
+  font-weight: bold;
+}
+
+#mensaje {
+  color: white;
+  margin-top: 18px;
+}
+
+a {
+  color: #e21b2d;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="panel">
+  <div class="logo">MOTORSPORT</div>
+  <h1>RECUPERAR ACCESO</h1>
+  <p>Restablece la contraseña de tu cuenta de piloto.</p>
+
+  <div id="solicitud">
+    <input id="email" type="email"
+      placeholder="Tu correo electrónico">
+
+    <button onclick="enviarCorreo()">
+      ENVIAR ENLACE DE RECUPERACIÓN
+    </button>
+  </div>
+
+  <div id="cambio" style="display:none;">
+    <p>Escribe tu nueva contraseña.</p>
+
+    <input id="password" type="password"
+      placeholder="Nueva contraseña">
+
+    <input id="confirmar" type="password"
+      placeholder="Confirmar contraseña">
+
+    <button onclick="cambiarPassword()">
+      GUARDAR NUEVA CONTRASEÑA
+    </button>
+  </div>
+
+  <p id="mensaje"></p>
+
+  <a href="acceso.html">← VOLVER AL ACCESO</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
+<script>
+const mensaje = document.getElementById("mensaje");
+
+async function enviarCorreo() {
+  const email = document.getElementById("email").value.trim();
+
+  if (!email) {
+    mensaje.textContent = "Escribe tu correo electrónico.";
+    return;
+  }
+
+  mensaje.textContent = "Enviando solicitud...";
+
+  const { error } = await supabaseClient.auth
+    .resetPasswordForEmail(email, {
+      redirectTo: "https://v1sajee.github.io/MOTORSPORT/restablecer.html"
+    });
+
+  mensaje.textContent = error
+    ? "No se pudo enviar: " + error.message
+    : "Solicitud enviada. Revisa tu correo y la carpeta de spam.";
+}
+
+async function cambiarPassword() {
+  const password = document.getElementById("password").value;
+  const confirmar = document.getElementById("confirmar").value;
+
+  if (password.length < 8) {
+    mensaje.textContent = "Usa al menos 8 caracteres.";
+    return;
+  }
+
+  if (password !== confirmar) {
+    mensaje.textContent = "Las contraseñas no coinciden.";
+    return;
+  }
+
+  const { data: { session } } =
+    await supabaseClient.auth.getSession();
+
+  if (!session) {
+    mensaje.textContent =
+      "El enlace de recuperación no es válido o ha caducado. Solicita uno nuevo.";
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.updateUser({
+    password: password
+  });
+
+  if (error) {
+    mensaje.textContent = "Error: " + error.message;
+    return;
+  }
+
+  mensaje.textContent = "¡Contraseña actualizada! Ya puedes iniciar sesión.";
+  document.getElementById("cambio").style.display = "none";
+  await supabaseClient.auth.signOut();
+}
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY" && session) {
+    document.getElementById("solicitud").style.display = "none";
+    document.getElementById("cambio").style.display = "block";
+    mensaje.textContent = "Enlace válido. Crea tu nueva contraseña.";
+  }
+});
+</script>
+
+</body>
+</html>
