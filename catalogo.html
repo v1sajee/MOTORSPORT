@@ -27,6 +27,8 @@ h1{font-size:36px;margin-top:28px}
 .price{color:#ff4655;font-weight:bold;font-size:18px;margin-top:12px}
 .status,.note{padding:16px;background:#111;border:1px solid #292929;color:#aaa;margin:18px 0;font-size:13px;line-height:1.6}
 footer{text-align:center;padding:25px;color:#777;margin-top:40px}
+.product-image{width:100%;height:190px;object-fit:contain;background:#0b0b0b;border-radius:8px}
+.color-select{width:100%;padding:12px;background:#222;color:white;border:1px solid #444;border-radius:5px}
 @media(max-width:600px){.products{grid-template-columns:1fr}}
 </style>
 </head>
@@ -70,10 +72,6 @@ footer{text-align:center;padding:25px;color:#777;margin-top:40px}
 const productsEl = document.getElementById("products");
 const statusEl = document.getElementById("catalog-status");
 
-console.log("SUPABASE CLIENT:", typeof supabaseClient);
-
-statusEl.textContent = "Supabase: " + typeof supabaseClient;
-
 let allItems = [];
 let activeFilter = "TODOS";
 
@@ -85,6 +83,25 @@ function escapeHTML(value) {
     '"':"&quot;",
     "'":"&#39;"
   }[char]));
+}
+
+function getColors(item) {
+  let colors = item.color_images || {};
+
+  if (typeof colors === "string") {
+    try {
+      colors = JSON.parse(colors);
+    } catch (error) {
+      console.error("Error leyendo colores:", item.name, error);
+      colors = {};
+    }
+  }
+
+  if (!colors || typeof colors !== "object" || Array.isArray(colors)) {
+    return {};
+  }
+
+  return colors;
 }
 
 function renderItems() {
@@ -99,26 +116,31 @@ function renderItems() {
   }
 
   productsEl.innerHTML = items.map(item => {
-    const colors = item.color_images || {};
-    const colorNames = Object.keys(colors);
-
-    // CORRECCIÓN: reconoce Silvia S13, S14 y S15.
-    const isSilvia = item.name.toLowerCase().includes("silvia s");
+    const colors = getColors(item);
+    const colorNames = Object.keys(colors).filter(color => colors[color]);
 
     const defaultImage = item.image_url ||
-      (isSilvia && colorNames.length ? colors[colorNames[0]] : "");
+      (colorNames.length ? colors[colorNames[0]] : "");
+
+    const imageHTML = defaultImage ? `
+      <img
+        id="car-image-${escapeHTML(item.id)}"
+        class="product-image"
+        src="${escapeHTML(defaultImage)}"
+        alt="${escapeHTML(item.name)}"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+      >
+      <p style="display:none;color:#ff5967;font-size:12px;">
+        No se pudo cargar la imagen. Revisa la URL en Supabase.
+      </p>
+    ` : `
+      <div class="status">Imagen no disponible.</div>
+    `;
 
     return `<article class="product">
       <p class="tag">${escapeHTML(item.category)}</p>
 
-      ${defaultImage ? `
-        <img
-          id="car-image-${item.id}"
-          src="${escapeHTML(defaultImage)}"
-          alt="${escapeHTML(item.name)}"
-          style="width:100%;height:190px;object-fit:contain;background:#0b0b0b;border-radius:8px;"
-        >
-      ` : ""}
+      ${imageHTML}
 
       <h2>${escapeHTML(item.name)}</h2>
 
@@ -126,11 +148,11 @@ function renderItems() {
         ${escapeHTML(item.description || "")}
       </div>
 
-      ${isSilvia && colorNames.length ? `
+      ${colorNames.length ? `
         <p style="color:#aaa;font-size:12px;">ELIGE EL COLOR</p>
         <select
-          onchange="changeSilviaColor('${item.id}', this.value)"
-          style="width:100%;padding:12px;background:#222;color:white;border:1px solid #444;"
+          onchange="changeVehicleColor('${escapeHTML(item.id)}', this.value)"
+          class="color-select"
         >
           ${colorNames.map(color =>
             `<option value="${escapeHTML(color)}">${escapeHTML(color)}</option>`
@@ -145,19 +167,21 @@ function renderItems() {
   }).join("");
 }
 
-function changeSilviaColor(id, color) {
+function changeVehicleColor(id, color) {
   const item = allItems.find(product => String(product.id) === String(id));
-  if (!item || !item.color_images) return;
+  if (!item) return;
 
+  const colors = getColors(item);
   const image = document.getElementById("car-image-" + id);
 
-  if (image && item.color_images[color]) {
-    image.src = item.color_images[color];
+  if (image && colors[color]) {
+    image.style.display = "block";
+    image.src = colors[color];
   }
 }
 
 async function loadCatalog() {
-  statusEl.textContent = "La función del catálogo se está ejecutando";
+  statusEl.textContent = "Conectando con MOTORSPORT...";
 
   try {
     const { data, error } = await supabaseClient
